@@ -1,17 +1,24 @@
-This is your group repo for your final project for COGS108.
+# NBA Draft & Performance Predictor
 
-This repository is private, and is only visible to the course instructors and your group mates; it is not visible to anyone else.
+## Overview
+NBA teams invest significant resources in evaluating Draft Combine measurements, yet the predictive value of these physical and athletic metrics relative to traditional evaluation methods remains unclear. This project examines whether anthropometric measurements (height, weight, wingspan, wingspan advantage, standing reach, BMI) and athletic testing results (maximum vertical leap, standing vertical leap, sprint time, lane agility time) improve predictions of NBA career success beyond draft position and college performance statistics.
 
-Template notebooks for each component are provided. The numbers on the notebook filenames provides the order things are due.  See the syllabus for the due dates in your quarter.
+## Research Question
+Can NBA Draft Combine anthropometric measurements and athletic testing metrics, individually and in combination, improve predictions of player career success beyond draft position and college performance? Specifically, we evaluate whether these metrics improve forecasting of early NBA career outcomes, defined as average points, minutes, rebounds, and assists per game over the first five seasons.
 
-You will be graded based solely on the numbered Jupyter notebooks in this repository.  You will recieve your grade and feedback on how to improve via GitHub Issues on this repository. 
+## Data
+The analysis uses data from 255 drafted players spanning from 2003 to 2013. The project relies on two primary datasets:
+* **NBA Draft Combine Statistics:** Contains standardized physical measurements and athletic testing results from 738 combine participants.
+* **NCAA Statistics and Draft Information:** Contains collegiate performance data (points, rebounds, assists, shooting percentages, etc.) and draft metadata for 545 drafted players.
 
-We have created a suggested organization for your repo, including directory structures for storing `./data`, `./results`, and for creating `./modules` that your notebooks can import. 
+## Methodology
+We built two sets of predictive models:
+1. **Baseline Models:** Utilized draft position, draft year, and college statistics.
+2. **Final Models:** Added Combine measurements to the baseline features.
 
-Its worth noting that `./data` is for storing local copies of the data, but by default this repo is configured to **not** allow you to store common datafiles in GitHub.  This is because GitHub has low limits on maximum file and repo size.  So instead you would download your data direct from its original provider or from your personal cloud storage. There are scripts inside some of the notebooks to download data from any URL to `./data`.  If you wish to remove this limitation and store small data files directly in your GitHub you should edit your `.gitignore` file.
+We used Ridge Regression with cross-validation and feature scaling to predict the four NBA performance metrics. Missing Combine data was handled through position-based median imputation. The models were evaluated using a time-based train-test split, training on the 2003-2010 drafts and testing on the 2011-2013 drafts.
 
-But this is *your* repo. You are free to manage the repo as you see fit, edit this README, add data files anywhere you want, etc. So long as there are the four numbered Jupyter notebooks in place on the due dates with the required information, the rest is up to you. 
-
-At the final project date there is an option to make your final project visible to others.  If you choose this option your repo will become publicly visible. 
-
-Also, you are encouraged to share this project after the course and to add it to your portfolio. If your repo is public you may fork it. If it is private you may follow [these instructions](https://docs.google.com/document/d/1_PP-vlsyWjNegGGsmeDB5B-ltjYW1Db14q9dx3HM9e4/edit?usp=sharing)
+## Key Findings
+* **Feature Importance:** Combine measurements contributed approximately 31.5% of total feature importance on average across all target variables, indicating that physical and athletic attributes add a meaningful predictive signal.
+* **Statistical Significance:** Despite the added signal, paired t-tests on model residuals showed that improvements in prediction accuracy were not statistically significant (p > 0.05 for all targets). 
+* **Conclusion:** While Combine features contribute to predictions, the magnitude of improvement is limited by the already high predictive power of baseline features—especially draft position, which reflects comprehensive scouting evaluations—and the inherent unpredictability of NBA success.
